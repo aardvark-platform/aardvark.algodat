@@ -13,6 +13,7 @@
 */
 using LASzip.Net;
 using NUnit.Framework;
+using System;
 using System.IO;
 
 namespace Aardvark.Geometry.Tests
@@ -49,6 +50,34 @@ namespace Aardvark.Geometry.Tests
                     Assert.That(reader.read_point(), Is.EqualTo(0), () => $"point {i}: {reader.get_error()}");
                     Assert.That(reader.point.rgb, Is.EqualTo(Written(i)), () => $"point {i}'s red, green, blue and NIR");
                 }
+            }
+            finally
+            {
+                reader.close_reader();
+            }
+        }
+
+        [Test]
+        public void ACorruptChunkSaysWhatWentWrong()
+        {
+            var bytes = File.ReadAllBytes(Path.Combine(Config.TestDataDir, "pf8-layered.laz"));
+            // At the point data (header offset 96): the chunk table's position (8 bytes), then chunk 0: its first point
+            // raw (POINT14 30 bytes, RGBNIR14 8), its point count (4), POINT14 v3's nine layer sizes (36), then the RGB
+            // and the NIR layer's.
+            var rgb = (int)BitConverter.ToUInt32(bytes, 96) + 8 + 38 + 4 + 36;
+            var nir = rgb + 4;
+            Assert.That(BitConverter.ToInt32(bytes, nir), Is.GreaterThan(0), "chunk 0's NIR layer size");
+            Assert.That(BitConverter.ToInt32(bytes, rgb), Is.GreaterThan(BitConverter.ToInt32(bytes, nir)), "chunk 0's RGB layer size");
+            // A NIR layer of -1 bytes: the layers' buffer is one byte short of the RGB layer, and reading it into the buffer
+            // throws ArgumentOutOfRangeException (Stream.Read's count).
+            BitConverter.GetBytes(-1).CopyTo(bytes, nir);
+            var reader = new laszip();
+            using var stream = new MemoryStream(bytes);
+            Assert.That(reader.open_reader_stream(stream, out _, true), Is.EqualTo(0), reader.get_error());
+            try
+            {
+                Assert.That(reader.read_point(), Is.EqualTo(1));
+                Assert.That(reader.get_error(), Does.Contain("ArgumentOutOfRangeException"), "the error names what went wrong");
             }
             finally
             {
