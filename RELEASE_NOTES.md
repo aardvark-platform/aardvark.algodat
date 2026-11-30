@@ -1,3 +1,7 @@
+### 5.6.7
+- [LasZip] LAS 1.4 point format 8 in layered compression: the NIR layer is read with its own size (as laszip.net 8845ae24), so such files read instead of failing at their first point
+- [LasZip] a corrupt chunk's error names the exception
+
 ### 5.6.6
 - [PolyMesh] PolyLineSet: WithResolvedLineAttributes and GetIndexedGeometry(resolveLineAttributes) render line attributes from the indexed line list; IFieldCodeable
 
