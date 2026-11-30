@@ -1,3 +1,5 @@
+- [E57] Correct scaled-integer intensity and color limits, including offsets, default scale/offset, and 64-bit raw values.
+
 ### 5.6.6
 - [PolyMesh] PolyLineSet: WithResolvedLineAttributes and GetIndexedGeometry(resolveLineAttributes) render line attributes from the indexed line list; IFieldCodeable
 
