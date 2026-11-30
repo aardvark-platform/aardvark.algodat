@@ -2655,30 +2655,6 @@ namespace Aardvark.Data.E57
         private static int? GetInteger(XElement root, string elementName, bool required, int? mustBe = null)
             => GetValue<int?>(root, elementName, required, "Integer", x => !mustBe.HasValue || x == mustBe.Value,
                 x => x != null ? int.Parse(x) : 0, mustBe, null);
-        private static double? GetScaledInteger(XElement root, string elementName, bool required, int? mustBe = null)
-        {
-            //return GetValue<int?>(root, elementName, required, "ScaledInteger", x => mustBe.HasValue ? x == mustBe.Value : true,
-            //       x => x != null ? int.Parse(x) : 0, mustBe, null);
-
-            var x = GetElement(root, elementName);
-            if (x == null)
-            {
-                if (required) throw new Exception($"[E57] Element <{elementName}> is required! In {root}.");
-                return null;
-            }
-            EnsureElementNameAndType(x, elementName, "ScaledInteger");
-            var isEmpty = string.IsNullOrWhiteSpace(x.Value);
-            var valueRaw = isEmpty ? null : x.Value;
-            var value = valueRaw != null ? int.Parse(valueRaw) : 0;
-            if (!(!mustBe.HasValue || value == mustBe.Value)) throw new Exception(
-                $"[E57] Element <{elementName}> shall have value \"{mustBe}\", but has \"{value}\". In {root}."
-                );
-
-            var scale = GetFloatAttribute(x, "scale");
-            var result = value * scale;
-
-            return result;
-        }
         private static long? GetLong(XElement root, string elementName, bool required, int? mustBe = null)
             => GetValue<long?>(root, elementName, required, "Integer", x => !mustBe.HasValue || x == mustBe.Value,
                 x => x != null ? long.Parse(x) : 0, mustBe, null);
@@ -2712,7 +2688,7 @@ namespace Aardvark.Data.E57
             {
                 "Float" => GetFloat(root, elementName, required),
                 "Integer" => GetInteger(root, elementName, required),
-                "ScaledInteger" => GetScaledInteger(root, elementName, required),
+                "ScaledInteger" => E57ScaledInteger.Parse(GetElement(root, elementName)).Value,
                 _ => throw new Exception($"Unknown type '{type}'. Error a55575af-73cc-439f-ba63-a46883b8f6cd."),
             };
         }
@@ -2783,7 +2759,6 @@ namespace Aardvark.Data.E57
             var a = root.Attribute(elementName);
             return (a != null) ? long.Parse(a.Value) : (long?)null;
         }
-        private static double GetFloatAttribute(XElement root, string elementName) => double.Parse(root.Attribute(elementName).Value, CultureInfo.InvariantCulture);
         private static double? TryGetFloatAttribute(XElement root, string elementName)
         {
             var a = root.Attribute(elementName);

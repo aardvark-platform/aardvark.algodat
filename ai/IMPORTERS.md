@@ -60,6 +60,7 @@ foreach (var chunk in Laszip.Chunks("scan.laz", parseConfig))
 - `Chunks` filters nonzero `CartesianInvalidState` entries. It supplies default colors and may fill attributes missing from individual scans to make their data compatible.
 - `ChunksFull` returns `E57.E57Chunk`, preserving `RawData` and `Data3D`. It does **not** perform the same invalid-state filtering. If filtering it yourself, apply the mask to every aligned attribute, not only positions.
 - Full chunks expose optional `uint[]` row/column and return indices, `C3b[]` colors, and `DateTimeOffset[]` timestamps. Timestamp conversion uses acquisition metadata or an epoch heuristic; consult `RawData` for the decoded timestamp values.
+- Scaled-integer intensity and RGB limit metadata uses `raw * scale + offset`, with default scale 1, default offset 0, signed 64-bit raw values, and empty raw content treated as zero. This uses the same decoder as other scaled-integer elements; compressed-point decoding is unchanged.
 - Checksum verification is opt-in through the stream overloads with `verifyChecksums`.
 
 ### LAS/LAZ
