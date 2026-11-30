@@ -3697,7 +3697,8 @@ namespace LASzip.Net
 				// read the point
 				if (!reader.read(point))
 				{
-					error = string.Format("reading point with index {0} of {1} total points", p_count, npoints);
+					var why = reader.error();
+					error = string.Format("reading point with index {0} of {1} total points", p_count, npoints) + (string.IsNullOrEmpty(why) ? "" : ": " + why);
 					return 1;
 				}
 
