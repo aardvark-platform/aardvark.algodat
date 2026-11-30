@@ -415,10 +415,10 @@ namespace LASzip.Net
 				else last_error = "end-of-file";
 				return false;
 			}
-			catch
+			catch (Exception e)
 			{
-				// decompression error
-				last_error = string.Format("chunk {0} of {1} is corrupt", current_chunk, tabled_chunks);
+				// decompression error: what went wrong is kept with it
+				last_error = string.Format("chunk {0} of {1} is corrupt: {2}: {3}", current_chunk, tabled_chunks, e.GetType().Name, e.Message);
 				// if we know where the next chunk starts ...
 				if ((current_chunk + 1) < tabled_chunks)
 				{
