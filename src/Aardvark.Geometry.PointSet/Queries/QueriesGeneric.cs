@@ -56,18 +56,21 @@ public static partial class Queries
             else // partially inside
             {
                 var ps = node.PositionsAbsolute;
-                var csRaw = node.HasColors ? node.Colors.Value : null;
-                var nsRaw = node.HasNormals ? node.Normals.Value : null;
-                var jsRaw = node.HasIntensities ? node.Intensities.Value : null;
-                var ksRaw = node.HasClassifications ? node.Classifications!.Value : null;
-                var qsRaw = node.PartIndices;
-
                 var ia = new List<int>();
                 for (var i = 0; i < ps.Length; i++) if (isPositionInside(ps[i])) ia.Add(i);
 
-                if (ia.Count > 0) yield return new Chunk(
-                    ps.Subset(ia), csRaw?.Subset(ia), nsRaw?.Subset(ia), jsRaw?.Subset(ia), ksRaw?.Subset(ia), PartIndexUtils.Subset(qsRaw, ia), partIndexRange: null, bbox: null
-                    );
+                if (ia.Count > 0)
+                {
+                    var csRaw = node.HasColors ? node.Colors.Value : null;
+                    var nsRaw = node.HasNormals ? node.Normals.Value : null;
+                    var jsRaw = node.HasIntensities ? node.Intensities.Value : null;
+                    var ksRaw = node.HasClassifications ? node.Classifications!.Value : null;
+                    var qsRaw = node.PartIndices;
+
+                    yield return new Chunk(
+                        ps.Subset(ia), csRaw?.Subset(ia), nsRaw?.Subset(ia), jsRaw?.Subset(ia), ksRaw?.Subset(ia), PartIndexUtils.Subset(qsRaw, ia), partIndexRange: null, bbox: null
+                        );
+                }
             }
         }
         else
