@@ -57,6 +57,8 @@ long count = pointSet.CountPointsInsideBox(box);
 
 Box queries include the boundary. The default visits full-resolution data; `minCellExponent` can stop traversal at a coarser level. Count queries avoid returning point lists but still load node data. See [Queries](../src/Aardvark.Geometry.PointSet/Queries) for nearest-point, polygon, and frustum queries.
 
+Predicate-based partial leaf/LoD-front queries select positions before resolving optional attributes, so empty selections do not access colors, normals, intensities, classifications or part indices. Position access, node decoding and caller-supplied classifiers can still load data; this is not a no-I/O guarantee. Fully-inside queries retain their existing chunk conversion.
+
 ## Node Contracts
 
 - `Positions.Value` is a `V3f[]` relative to `node.Center`; `PositionsAbsolute` returns global `V3d[]` coordinates.
