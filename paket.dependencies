@@ -7,7 +7,12 @@ source https://api.nuget.org/v3/index.json
 nuget FSharp.Core                       >= 10.0.100 lowest_matching: true
 nuget Nullable                          >= 1.3.1 lowest_matching: true
 nuget System.Collections.Immutable      >= 10.0.0 lowest_matching: true
-nuget System.Text.Json                  >= 10.0.0 lowest_matching: true
+
+// Keep System.Text.Json and its netstandard2.0 dependencies on .NET 10.
+nuget System.Text.Json                  ~> 10.0.16 lowest_matching: true
+nuget Microsoft.Bcl.AsyncInterfaces     ~> 10.0.0 lowest_matching: true
+nuget System.IO.Pipelines               ~> 10.0.0 lowest_matching: true
+nuget System.Text.Encodings.Web         ~> 10.0.0 lowest_matching: true
 
 ////////////////////////////////////////////////////////////////////////
 // https://github.com/aardvark-platform/aardvark.base
