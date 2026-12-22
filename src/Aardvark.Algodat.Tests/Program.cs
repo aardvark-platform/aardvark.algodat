@@ -2967,19 +2967,15 @@ namespace Aardvark.Geometry.Tests
         {
             await Task.CompletedTask; // avoid warning if no async methods are called here ...
 
-            Test_Parse_Regression();
+            //Test_Parse_Regression();
+            //ParseE57File(@"my/path", verbose: true);
 
-            //ParseE57File("W:\\Datasets\\Vgm\\Data\\E57\\Lichthof grob.e57", verbose: true);
-            //ParseE57File(@"E:\tmp\e57\Lichthof grob_simple.e57", verbose: true);
-            //ParseE57File(@"D:\Datasets\e57\chcnav_utb_20251025085420394.e57", verbose: true);
-            //ParseE57File(@"D:\Datasets\e57\chcnav_20260909104213731.e57", verbose: true);
-
-            //await CreateStore(@"D:\Datasets\e57\chcnav_utb_20251025085420394.e57", @"e:\tmp\2027-01-29_chcnav_utb_20251025085420394.e57", minDist: 0.0);
+            //await CreateStore(@"my/path", @"my/path", minDist: 0.0);
             //Bug20260112.Run();
 
             //await CylStoreIssue_20250723();
 
-            //EnumerateOctreeNodes(@"E:\tmp\BLK360_Atotech.e57_005_vgm", "188ac686-9567-4a7e-ae30-58dfef89bcf4");
+            //EnumerateOctreeNodes(@"my/path", "188ac686-9567-4a7e-ae30-58dfef89bcf4");
 
             //await CreateStore(
             //    @"C:\Users\sm\Downloads\cloud_0.e57",
@@ -2992,14 +2988,14 @@ namespace Aardvark.Geometry.Tests
 
             //ParsePointCloudFile(
             //    @"E:\Villa Vaduz gesamt.e57",
-            //    //@"W:\Datasets\pointclouds\tests\6562-alle-Scans.e57",
+            //    //@"my/path",
             //    verbose: false
             //    );
 
 
             //await CreateStore(
-            //    @"E:\Villa Vaduz gesamt.e57",
-            //    @"T:\tmp\Villa Vaduz gesamt.e57",
+            //    @"my/path",
+            //    @"my/path",
             //    minDist: 0.005
             //    );
 
@@ -3016,18 +3012,6 @@ namespace Aardvark.Geometry.Tests
 
             //await Task.Delay(0); // avoid warnings if main contains no await
 
-            //await CreateStore(
-            //    @"W:\Datasets\Vgm\Data\structured_pointclouds\lowergetikum 20230321.e57",
-            //    @"W:\Datasets\Vgm\Stores\lowergetikum 20230321.e57_0.001",
-            //    minDist: 0.001
-            //    );
-
-            //await CreateStore(
-            //    @"W:\Datasets\Vgm\Data\E57\erdgeschoss.e57",
-            //    @"W:\Datasets\Vgm\Stores\erdgeschoss.e57_0.0025",
-            //    minDist: 0.0025
-            //    );
-
             //await Parts_Test_20231006_Merge();
 
             //await Parts_Test_20231006();
@@ -3038,33 +3022,6 @@ namespace Aardvark.Geometry.Tests
 
             //await Test_20230419();
 
-            //{
-            //    var chunks = E57.ChunksFull(@"W:\Datasets\Vgm\Data\E57\Innenscan_FARO\Innenscan_FARO.e57", ParseConfig.Default);
-            //    foreach (var chunk in chunks)
-            //    {
-            //        WriteLine(new Box3d(chunk.Positions));
-            //    }
-            //}
-
-            //{
-            //    var filename = @"W:\Datasets\Vgm\Data\structured_pointclouds\JB_Haus_2022_KG.e57";
-            //    var filesize = new FileInfo(filename).Length;
-            //    E57FileHeader header;
-            //    using (var stream = File.Open(filename, FileMode.Open, FileAccess.Read, FileShare.Read))
-            //    {
-            //        header = E57FileHeader.Parse(stream, filesize, verbose: true);
-            //    };
-
-            //    var i = 0;
-            //    foreach (var image2d in header.E57Root.Images2D)
-            //    {
-            //        var outfile = $"T:/tmp/testimages/{i++}.jpg";
-            //        var fileinfo = new FileInfo(outfile); if (!fileinfo.Directory.Exists) fileinfo.Directory.Create();
-            //        File.WriteAllBytes(outfile, image2d.PinholeRepresentation.JpegImage);
-            //        WriteLine($"saved {outfile}");
-            //    }
-            //}
-
             //await Repro_20230308();
 
             //await Example_20230316();
@@ -3072,20 +3029,6 @@ namespace Aardvark.Geometry.Tests
             //Test_Import_Regression();
 
             //await Test_20221218();
-
-            //{
-            //    var stream = await new HttpClient().GetStreamAsync("http://localhost:8080/Vgm/Data/E57/JBs_Haus.e57");
-            //    var chunks = E57.Chunks(stream, 0, ParseConfig.Default.WithMaxChunkPointCount(65 * 1024));
-            //    foreach (var chunk in chunks) Console.WriteLine(chunk.Count);
-            //    return;
-            //}
-
-            //{
-            //    foreach (var x in Laszip.Chunks(@"W:\Datasets\unstruk\Christchurch.laz", ParseConfig.Default))
-            //    {
-            //        Console.WriteLine($"intensities [{x.Intensities.Min()} / {x.Intensities.Average()} / {x.Intensities.Max()}] classifications [{x.Classifications.Min()}..{x.Classifications.Max()}]");
-            //    }
-            //}
 
             //SmTest20220917();
 
@@ -3158,9 +3101,6 @@ namespace Aardvark.Geometry.Tests
             //DumpPointSetKeys();
 
             //var filepath = @"T:\Vgm\Data\JBs_Haus.pts";
-            ////var filepath = @"T:\Vgm\Data\Technologiezentrum_Teil1.pts";
-            ////var filepath = @"T:\Vgm\Data\E57\Staatsoper.e57";
-            //var filepath = @"T:\Vgm\Data\Kindergarten.pts";
             //TestCreateStore(filepath, 0.001);
             //ExportExamples(filepath, collapse: true, gzipped: true, positionsRoundedToNumberOfDigits: 3);
 
@@ -3182,40 +3122,6 @@ namespace Aardvark.Geometry.Tests
             ////mesh.WithoutDegeneratedFaces();
             //mesh.BuildTopology();
 
-            //Report.Line("yeah");
-
-            //DumpPointSetKeys();
-
-            //EnumerateCellsTest();
-
-            //ExportExamples();
-
-            //CopyTest();
-
-            //var path = JObject.Parse(File.ReadAllText(@"T:\OEBB\20190619_Trajektorie_Verbindungsbahn\path.json"));
-            //File.WriteAllText(@"T:\OEBB\20190619_Trajektorie_Verbindungsbahn\path2.json", path.ToString(Formatting.Indented));
-            //Console.WriteLine(path);
-            //PerfTestJuly2019();
-
-            //TestLoadOldStore();
-
-            //new ViewsFilterTests().CanDeletePoints();
-
-            //new DeleteTests().DeleteDelete();
-            //Console.WriteLine("done");
-
-            //new ImportTests().CanImportChunkWithoutColor();
-
-            //var store = PointCloud.OpenStore(@"G:\cells\3280_5503_0_10\pointcloud");
-            //var pc = store.GetPointSet("3280_5503_0_10", default);
-            //Console.WriteLine(pc.Id);
-            //Console.WriteLine(pc.PointCount);
-
-            //TestKNearest();
-            //foreach (var filename in Directory.EnumerateFiles(@"C:\", "*.pts", SearchOption.AllDirectories))
-            //{
-            //    TestImportPts(filename);
-            //}
         }
     }
 }
