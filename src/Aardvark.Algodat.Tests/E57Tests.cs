@@ -18,6 +18,7 @@ using NUnit.Framework.Legacy;
 using System;
 using System.IO;
 using System.Linq;
+using System.Text;
 using static Aardvark.Data.E57.ASTM_E57;
 
 namespace Aardvark.Geometry.Tests
@@ -45,6 +46,21 @@ namespace Aardvark.Geometry.Tests
             }
         }
 
+        [Test]
+        public void E57_CompressedVector_MissingCodecs()
+        {
+            // Blank out the optional element without changing XML length or page offsets.
+            var data = File.ReadAllBytes(Path.Combine(Config.TestDataDir, "test.e57"));
+            var start = data.AsSpan().IndexOf(Encoding.ASCII.GetBytes("<codecs "));
+            var end = data.AsSpan().IndexOf(Encoding.ASCII.GetBytes("</codecs>")) + "</codecs>".Length;
+            data.AsSpan(start, end - start).Fill((byte)' ');
+
+            using var stream = new MemoryStream(data);
+            var chunk = E57.ChunksFull(stream, stream.Length, ParseConfig.Default).Single();
+            Assert.That(chunk.Data3D.Points.Codecs, Is.Empty);
+            Assert.That(chunk.Count, Is.EqualTo(3));
+        }
+
         [TestCase(true)]
         [TestCase(false)]
         public void E57_CompressedVector_IndexPacket(bool beforeData)
@@ -62,7 +78,7 @@ namespace Aardvark.Geometry.Tests
                 stream.Write(packet);
             }
 
-            using var writer = new BinaryWriter(stream, System.Text.Encoding.UTF8, leaveOpen: true);
+            using var writer = new BinaryWriter(stream, Encoding.UTF8, leaveOpen: true);
             stream.Position = 64;
             writer.Write(dataStart);
             writer.Write(indexStart);

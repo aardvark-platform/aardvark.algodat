@@ -496,7 +496,7 @@ namespace Aardvark.Data.E57
                     FileOffset = GetPhysicalOffsetAttribute(root, "fileOffset"), 
                     RecordCount = GetLongAttribute(root, "recordCount"),
                     Prototype = E57Structure.Parse(GetElement(root, "prototype"), stream, verbose),
-                    Codecs = [.. GetElement(root, "codecs").Elements().Select(x => (E57Codec)ParseE57Element(x, stream, verbose))],
+                    Codecs = [.. GetElements(root, "codecs").Elements().Select(x => (E57Codec)ParseE57Element(x, stream, verbose))],
                     m_stream = stream
                 };
 
