@@ -1,3 +1,5 @@
+- [Sky] `SunPosition.SolarTransit` now selects the nearest solar noon using east-positive longitude. This fixes cases where noon, sunrise, sunset and twilight were reported a day early or late.
+
 ### 5.6.8
 - [e57] fixed reading e57 files that omit the optional `<codecs>` element
 - [Security] updated System.Text.Json to 10.0.16 to address https://github.com/advisories/GHSA-jhxf-6qff-p2jg and https://github.com/advisories/GHSA-mr7c-36pq-2g89

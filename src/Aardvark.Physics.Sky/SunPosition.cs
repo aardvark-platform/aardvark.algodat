@@ -73,17 +73,18 @@ namespace Aardvark.Physics.Sky
         }
 
         /// <summary>
-        /// Gets the Julian date when the sun crosses the median closest to the given date.
+        /// Gets the solar noon (meridian crossing) nearest the supplied UTC instant.
+        /// This can fall on the preceding or following UTC date.
         /// https://www.aa.quae.nl/en/reken/zonpositie.html#8
         /// </summary>
-        /// <param name="jd">Julian date of when the closest solar transit should be calculated</param>
-        /// <param name="longitudeInDegrees">longitude of the meridian of interest in degrees east</param>
-        /// <returns>Time of transit in Julian days</returns>
+        /// <param name="jd">UTC instant in Julian days</param>
+        /// <param name="longitudeInDegrees">Longitude in degrees, positive east</param>
+        /// <returns>UTC Julian day of the nearest solar transit</returns>
         public static double SolarTransit(double jd, double longitudeInDegrees)
         {
             var (J0, J1, J2, J3) = Astronomy.GetSolarTimeCoefficients(Planet.Earth);
 
-            var nx = (jd - Astronomy.J2000 - J0) / J3 - longitudeInDegrees / 360; // Eq. 33
+            var nx = (jd - Astronomy.J2000 - J0) / J3 + longitudeInDegrees / 360; // Eq. 33, east positive
             var n = Fun.Round(nx);
 
             var jx = jd + J3 * (n - nx); // Eq. 34
@@ -97,17 +98,25 @@ namespace Aardvark.Physics.Sky
             // first approximation of solar transit
             var jt = jx + J1 * Fun.Sin(M) + J2 * Fun.Sin(2 * Lsun); // Eq. 35
 
-            // perform 1 iteration of refinement
-            for (int i = 0; i < 1; i++)
+            double Refine(double t) => t - HourAngleDeg(t, longitudeInDegrees) / 360 * J3; // Eq. 36
+            var transit = Refine(jt);
+
+            // Far from J2000 the mean cycle can drift by over half an hour.
+            if (Math.Abs(transit - jt) > 0.5 / 24) transit = Refine(transit);
+
+            // 0.498 days is less than half a sidereal day, hence also half a solar day.
+            var distance = Math.Abs(transit - jd);
+            if (distance < 0.498 * J3) return transit;
+
+            // Only the neighbor toward jd can be closer. J3 is a seed, not the actual spacing.
+            var adjacent = Refine(transit + (transit < jd ? J3 : -J3));
+            // Resolve close calls to better than the one-second accuracy of each estimate.
+            if (Math.Abs(distance - Math.Abs(adjacent - jd)) < 2.0 / 86400)
             {
-                // sun hour angle in degrees
-                var H = HourAngleDeg(jt, longitudeInDegrees);
-
-                // iteration of refinement
-                jt -= H / 360 * J3; // Eq. 36  :  J3 = average length of a solar day
+                transit = Refine(transit);
+                adjacent = Refine(adjacent);
             }
-
-            return jt;
+            return Math.Abs(adjacent - jd) < Math.Abs(transit - jd) ? adjacent : transit;
         }
 
         /// <summary>
