@@ -51,6 +51,8 @@ Sun and Moon return `SphericalCoordinate` and distance in meters; planets return
 
 ## Sunrise, Sunset, and Twilight
 
+`SunPosition.SolarTransit(jd, longitude)` returns the solar noon nearest the supplied UTC instant, not necessarily on the same UTC date. Longitude is positive east. The switch between successive noons is at their midpoint, not necessarily 12 hours after the first. `SunRiseAndSet` and `GetTwilightTimes` use that same noon for their events.
+
 Continuing with the UTC Julian day above:
 
 ```csharp
