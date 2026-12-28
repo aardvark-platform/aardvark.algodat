@@ -1,3 +1,5 @@
+- [Intersection] Fixed box queries on flattened kd-trees returning unrelated objects or extra copies of matches when the query covers only part of the tree.
+
 ### 5.6.8
 - [e57] fixed reading e57 files that omit the optional `<codecs>` element
 - [Security] updated System.Text.Json to 10.0.16 to address https://github.com/advisories/GHSA-jhxf-6qff-p2jg and https://github.com/advisories/GHSA-mr7c-36pq-2g89
