@@ -1513,7 +1513,13 @@ namespace Aardvark.Geometry
 
         public KdNode Intersect(short axis, int index, ref Box3d box, Box.Flags outsideFlags)
         {
-            if (outsideFlags == Box.Flags.All) return new KdNodeRef(this);
+            if (outsideFlags == Box.Flags.All)
+            {
+                // The covered subtree shares the buffers, not necessarily the root.
+                return new KdNodeRef(axis == 0 || (axis == m_rootAxis && index == m_rootIndex)
+                    ? this
+                    : new KdFlat(axis, index, m_splitArray, m_nodeArray, m_indexArray));
+            }
 
             if (axis > 0)
                 return new KdLeafSlice(m_indexArray, index, axis);

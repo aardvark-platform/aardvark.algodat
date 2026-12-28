@@ -68,6 +68,10 @@ if (tree.ClosestPoint(queryPoint, ref closest))
 
 The [triangle-set implementation](../src/Aardvark.Geometry.Intersection/IntersectableTriangleSet.cs) accepts a null object filter for all triangles, or a predicate to select candidates. Its separate point-result filter is ignored. Filter support for other object sets depends on their implementation.
 
+## Box Queries
+
+`KdIntersectionTree.NodesIntersectingBox` returns candidate nodes, not exact matches. `ObjectsIntersectingBox` checks objects in border leaves; `ObjectsInsideBox` checks containment even in fully covered subtrees. After `Flatten()`, each covered subtree still contributes only its own indices in traversal order. Objects spanning a split can occur more than once.
+
 ## Normal Estimation
 
 For a nonempty `V3f[]` or `V3d[] points`:
